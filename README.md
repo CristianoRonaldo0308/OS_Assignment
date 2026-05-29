@@ -1,3 +1,4 @@
+Markdown
 # 🖥️ Simple Operating System Simulation
 
 This repository contains a kernel-level simulation of a multi-tasking operating system, built to demonstrate core OS mechanisms including CPU scheduling, virtual memory management, and process synchronization.
@@ -21,7 +22,7 @@ My key contributions include:
 
 ## ⚙️ Core OS Features Simulated
 
-1.  **Multi-Level Queue (MLQ) Scheduler:** A priority-based CPU scheduling algorithm combined with Round-Robin, simulating Linux's $O(1)$ scheduling concepts.
+1.  **Multi-Level Queue (MLQ) Scheduler:** A priority-based CPU scheduling algorithm combined with Round-Robin, simulating Linux's O(1) scheduling concepts.
 2.  **Memory Management Unit (MMU):** Handles virtual-to-physical address translation, segmentation (Code, Data, Heap, Stack), and dynamic memory allocation (`alloc`/`free`).
 3.  **Swapping Mechanism:** Simulates the page-out and page-in processes when physical RAM is exhausted, utilizing secondary SWAP storage to maintain system stability.
 
@@ -35,3 +36,20 @@ To compile and execute the test scenarios (`sched`, `sched_0`, `sched_1`), you n
 Open the configuration file located at:
 ```text
 include/os-cfg.h
+Ensure the following three lines are uncommented (remove the //):
+
+C
+#define MM_FIXED_MEMSZ
+#define VMDBG 1
+#define MMDBG 1
+2. Build the Project
+Open your terminal in the root directory and run:
+
+Bash
+make all
+3. Execute Tests
+Run the generated executable with one of the predefined test cases. For example:
+
+Bash
+./os sched
+Created by Vũ Thành Đạt as part of the CO2018 Operating Systems coursework.
