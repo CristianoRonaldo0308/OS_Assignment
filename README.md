@@ -1,85 +1,37 @@
-# ⚙️ Hướng Dẫn Cấu Hình & Quy Trình Làm Việc Git
+# 🖥️ Simple Operating System Simulation
 
-## ⚠️ Lưu Ý Cấu Hình Test
+This repository contains a kernel-level simulation of a multi-tasking operating system, built to demonstrate core OS mechanisms including CPU scheduling, virtual memory management, and process synchronization.
 
-Để chạy các bài test `sched`, `sched_0`, `sched_1`, bạn cần mở file:
+> **📝 Note on Project Scope:** This project was developed as part of the Operating Systems course at Ho Chi Minh City University of Technology (HCMUT). **This specific repository highlights my individual contributions, specifically focusing on Physical Memory Management (`memphy`) and Hardware Abstraction.**
 
-```
+---
+
+## 👨‍💻 My Role & Contributions: Physical Memory Engineer
+
+In this project, my primary responsibility was to architect and implement the **Physical Memory Subsystem** using C. This involved simulating how an OS kernel interacts with underlying hardware resources (RAM and SWAP).
+
+My key contributions include:
+
+* **Physical Memory Allocation (`memphy.c` & `physical_memphy.c`):** Implemented the low-level logic to simulate RAM and SWAP storage behaviors, ensuring robust data read/write operations at the hardware abstraction layer.
+* **Frame Management:** Developed the physical frame allocation and tracking mechanisms. This acts as the backbone for the Virtual Memory Manager (MMU), allowing it to map virtual pages to actual physical frames.
+* **Support for 5-Level Paging:** Engineered the memory structures to directly support a complex 64-bit multi-level paging architecture, handling high-capacity virtual address spaces efficiently.
+* **Concurrency & Synchronization:** Integrated the physical memory unit with system-level synchronization locks (Mutex) to safely handle concurrent memory access, page faults, and swap-in/swap-out execution under multi-process workloads without data race conditions.
+
+---
+
+## ⚙️ Core OS Features Simulated
+
+1.  **Multi-Level Queue (MLQ) Scheduler:** A priority-based CPU scheduling algorithm combined with Round-Robin, simulating Linux's $O(1)$ scheduling concepts.
+2.  **Memory Management Unit (MMU):** Handles virtual-to-physical address translation, segmentation (Code, Data, Heap, Stack), and dynamic memory allocation (`alloc`/`free`).
+3.  **Swapping Mechanism:** Simulates the page-out and page-in processes when physical RAM is exhausted, utilizing secondary SWAP storage to maintain system stability.
+
+---
+
+## 🚀 How to Run & Test the Simulation
+
+To compile and execute the test scenarios (`sched`, `sched_0`, `sched_1`), you need to configure the simulation environment first.
+
+### 1. Configuration
+Open the configuration file located at:
+```text
 include/os-cfg.h
-```
-
-và **bỏ dấu `//` (uncomment)** ở 3 dòng sau:
-
-```c
-#define MM_FIXED_MEMSZ
-#define VMDBG 1
-#define MMDBG 1
-```
-
----
-
-## 🧩 Quy Trình Làm Việc (Workflow)
-
-### 1. Lấy Code (Clone)
-
-```bash
-git clone https://github.com/DuongGiauTen/OS_Assignment.git
-cd OS_Assignment
-```
-
----
-
-### 2. Tạo Nhánh Mới
-
-Luôn cập nhật nhánh `main` và **tạo nhánh riêng cho chức năng của bạn**.  
-**Không code trực tiếp trên nhánh `main`.**
-Được phân công phần nào thì nhớ tạo nhánh với tên chức năng đó
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/ten-tinh-nang
-```
-
----
-
-### 3. Làm Việc và Commit
-
-Sau khi hoàn thành code, **add và commit** các thay đổi:
-
-```bash
-git add .
-git commit -m "Đã làm được những gì"
-```
-
----
-
-### 4. Đẩy Nhánh (Push)
-
-Đẩy nhánh lên GitHub:
-
-```bash
-git push -u origin feature/ten-tinh-nang
-```
-
----
-
-### 5. Tạo Pull Request (PR)
-
-Truy cập **GitHub** của dự án, sau đó:
-
-1. Vào tab **"Pull requests"** → chọn **"New pull request"**.  
-2. Chọn:
-   - **base:** `main`
-   - **compare:** `feature/ten-tinh-nang`
-3. Nhấn **"Create pull request"**.
-
----
-
-### 6. Merge PR
-
-Sau khi code đã được **review** (xem xét) và **approve** (duyệt),  
-chọn **"Merge pull request"** để gộp code vào `main`.
-
----
-
