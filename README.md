@@ -1,4 +1,3 @@
-Markdown
 # 🖥️ Simple Operating System Simulation
 
 This repository contains a kernel-level simulation of a multi-tasking operating system, built to demonstrate core OS mechanisms including CPU scheduling, virtual memory management, and process synchronization.
@@ -36,20 +35,25 @@ To compile and execute the test scenarios (`sched`, `sched_0`, `sched_1`), you n
 Open the configuration file located at:
 ```text
 include/os-cfg.h
-Ensure the following three lines are uncommented (remove the //):
-
-C
+```
+Ensure the following three lines are **uncommented** (remove the `//`):
+```c
 #define MM_FIXED_MEMSZ
 #define VMDBG 1
 #define MMDBG 1
-2. Build the Project
+```
+
+### 2. Build the Project
 Open your terminal in the root directory and run:
-
-Bash
+```bash
 make all
-3. Execute Tests
-Run the generated executable with one of the predefined test cases. For example:
+```
 
-Bash
+### 3. Execute Tests
+Run the generated executable with one of the predefined test cases. For example:
+```bash
 ./os sched
-Created by Vũ Thành Đạt as part of the CO2018 Operating Systems coursework.
+```
+
+---
+*Created by Vũ Thành Đạt as part of the CO2018 Operating Systems coursework.*
